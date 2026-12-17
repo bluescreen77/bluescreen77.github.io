@@ -5,13 +5,17 @@
 | 경로 | 무엇 |
 |---|---|
 | index.html | 첫 화면, 자료 모음 |
+| 자료/목록.json | 첫 화면 카드와 검색이 읽는 자료 목록 |
 | 자료/<키워드>/index.html | 키워드별 자료 한 장 |
 | 404.html | 없는 주소로 들어왔을 때 |
-| assets/ | style.css, 글꼴(Pretendard, SIL OFL 1.1), 그림 |
+| assets/ | style.css, library.js(카드·검색), 글꼴(Pretendard, SIL OFL 1.1), 그림 |
 | privacy/ | 개인정보처리방침 |
 
 ## 자료 하나 더하기
 1. `자료/한도/` 를 복사해 `자료/<키워드>/index.html` 을 만든다. 직접 확인한 내용만, 기준 날짜와 출처 링크를 넣는다.
-2. index.html 자료 모음에 카드를 한 장 더한다.
+2. `자료/목록.json` 맨 위에 한 칸 더한다. 적힌 순서대로 보인다.
+   - `키워드` 는 폴더 이름과 같게, `확인` 은 내용을 확인한 날짜(YYYY-MM-DD).
+   - `분류`: 처음 설정 · 막혔을 때 · 업무에 쓰기 · 새 기능
+   - `대표`(wave · panic · check)와 `블루`(idle · point · mail · wow)는 썸네일 그림. 릴스 표지가 있으면 둘 대신 `"표지": "/assets/img/…"`.
 
 `CNAME`, `privacy/`, `k/` 는 지우지 않는다. `nav.css`, `edit/img/`, `img/og/` 는 이 페이지들이 쓴다.
