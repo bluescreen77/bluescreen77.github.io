@@ -1,227 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>블루스크린 AI</title>
-<meta name="description" content="클로드로 직접 만들고, 고치는 과정까지 보여 드려요. 만든 프롬프트는 DM으로 무료로 보내 드려요.">
-<meta property="og:title" content="블루스크린 AI">
-<meta property="og:description" content="클로드로 직접 만들고, 고치는 과정까지 보여 드려요.">
-<link rel="icon" href="/edit/img/icon.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="/nav.css">
-<style>
-:root{
-  --paper:#fff; --mist:#f5f5f7; --ink:#1d1d1f; --mute:#6e6e73; --line:#d2d2d7;
-  --screen:#0078d7; --screen-deep:#0063b1; --sky:#e3effa;
-}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:56px}
-body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
-  color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;letter-spacing:-.01em;
-  word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--screen);outline-offset:3px;border-radius:6px}
-
-.btn{display:inline-block;background:var(--screen);color:#fff;text-decoration:none;font-weight:560;padding:12px 24px;border-radius:999px;font-size:17px}
-.btn:hover{background:var(--screen-deep)}
-
-/* 첫 화면 */
-.hero{text-align:center;padding:80px 22px 0}
-.hero h1{font-size:clamp(40px,7.2vw,80px);line-height:1.08;letter-spacing:-.045em;font-weight:720}
-.hero p{font-size:clamp(19px,2.3vw,24px);color:var(--mute);margin:20px auto 0;line-height:1.45;letter-spacing:-.02em}
-
-/* 캐릭터 뒤 동그라미 */
-.pose{position:relative;display:block}
-.pose::before{content:"";position:absolute;left:6%;right:6%;bottom:0;aspect-ratio:1;border-radius:50%;background:var(--disc,var(--sky))}
-.pose img{position:relative}
-
-/* 파란 화면 */
-.stage{max-width:1100px;margin:56px auto 0;padding:0 22px}
-.screen{background:var(--screen);color:#fff;border-radius:34px;overflow:hidden;
-  display:grid;grid-template-columns:1fr minmax(240px,40%);gap:24px;min-height:460px}
-.screen .txt{padding:clamp(32px,5vw,64px);padding-right:0;display:flex;flex-direction:column;justify-content:center}
-.screen .face{font-size:clamp(96px,13vw,160px);line-height:1;font-weight:300;letter-spacing:-.02em}
-.screen .eyes{display:inline-block;transform-origin:50% 55%}
-.screen h2{margin-top:clamp(20px,3vw,32px);font-size:clamp(26px,3.2vw,38px);line-height:1.2;letter-spacing:-.035em;font-weight:700}
-.screen p{margin-top:12px;font-size:clamp(17px,1.8vw,20px);line-height:1.5;opacity:.9}
-.screen .pose{align-self:end;justify-self:end;width:min(100%,400px);--disc:rgba(255,255,255,.16);margin:clamp(32px,4vw,48px) clamp(16px,4vw,48px) 0 0}
-@media (prefers-reduced-motion:no-preference){
-  .screen .eyes{animation:blink 4.2s infinite}
-  @keyframes blink{0%,88%,100%{transform:scaleY(1)}91%{transform:scaleY(.08)}94%{transform:scaleY(1)}}
-  .screen .pose img{animation:rise .9s cubic-bezier(.2,.8,.2,1) .25s both}
-  @keyframes rise{from{transform:translateY(30%);opacity:0}}
-}
-
-/* 칸 */
-section{padding:110px 22px}
-.wrap{max-width:1000px;margin:auto}
-.h2{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em;font-weight:700;text-align:center}
-
-/* 키트 */
-.kit{background:var(--mist);border-radius:30px;margin-top:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end;overflow:hidden}
-.kit .txt{padding:clamp(32px,5vw,60px)}
-.kit h3{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.035em}
-.kit p{color:var(--mute);margin-top:12px;font-size:18px;line-height:1.5}
-.kit ul{list-style:none;padding:0;margin:28px 0 32px;display:flex;gap:clamp(20px,4vw,40px)}
-.kit li{font-size:14px;color:var(--mute)}
-.kit li b{display:block;font-size:28px;letter-spacing:-.03em;color:var(--ink)}
-.kit .note{font-size:14px;margin-top:14px}
-.kit .note b{color:var(--ink)}
-.kit .pose{justify-self:center;width:min(360px,88%);--disc:#e8e8ed}
-.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
-.mini{background:var(--mist);border-radius:24px;padding:26px 26px 24px}
-.mini .tag{display:inline-block;font-size:13px;font-weight:600;color:#0078d7;background:#e3effa;padding:4px 10px;border-radius:999px}
-.mini h3{font-size:22px;letter-spacing:-.03em;margin-top:12px}
-.mini p{color:var(--mute);font-size:15px;margin-top:6px;line-height:1.5}
-.mini .link{display:inline-block;margin-top:14px;font-weight:600;color:#0078d7;text-decoration:none}
-
-/* 받는 법 */
-.how{background:var(--mist)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;list-style:none;padding:0}
-.steps li{background:var(--paper);border-radius:24px;padding:30px 28px 0;display:flex;flex-direction:column;overflow:hidden}
-.steps .n{width:30px;height:30px;border-radius:50%;background:var(--screen);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
-.steps h3{font-size:21px;letter-spacing:-.02em;margin-top:16px}
-.steps p{color:var(--mute);margin-top:6px;font-size:16px;line-height:1.5}
-.steps code{font-family:inherit;font-weight:700;color:var(--ink);background:var(--sky);padding:1px 8px;border-radius:6px}
-.steps .pose{width:160px;margin:24px auto 0}
-
-/* 끝 */
-.end{background:var(--screen);color:#fff;padding:96px 22px 0;overflow:hidden}
-.end .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:end}
-.end .t{padding-bottom:96px}
-.end h2{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.04em;font-weight:700}
-.end p{opacity:.9;font-size:19px;margin-top:14px;line-height:1.5}
-.end .btn{background:#fff;color:var(--screen);margin-top:28px}
-.end .btn:hover{background:#eaf3fc}
-.end .pose{--disc:rgba(255,255,255,.16)}
-footer{font-size:12px;color:var(--mute);background:var(--mist);padding:22px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media (max-width:760px){
-  .hero{padding-top:56px}
-  .screen{grid-template-columns:1fr 42%;gap:0;min-height:0;border-radius:28px}
-  .screen .txt{padding:32px 0 32px 24px;justify-content:flex-start}
-  .screen .face{font-size:84px}
-  .screen h2{font-size:24px;margin-top:16px}
-  .screen p{font-size:15px}
-  .screen .pose{width:100%;margin:120px 0 0 0}
-  section{padding:80px 20px}
-  .kit{grid-template-columns:1fr 38%;gap:0;border-radius:26px}
-  .kit .txt{padding:30px 0 30px 24px}
-  .kit ul{gap:18px;margin:22px 0 24px}
-  .kit li b{font-size:22px}
-  .kit li{font-size:12px}
-  .kit p{font-size:16px}
-  .kit .pose{width:100%}
-  .steps{grid-template-columns:1fr}
-  .steps li{flex-direction:row;align-items:flex-end;gap:12px;padding:24px 20px 0}
-  .steps li>div{padding-bottom:24px;flex:1;min-width:0}
-  .steps .pose{flex:none;width:100px;margin:0}
-  .end{padding-top:72px}
-  .end .in{grid-template-columns:1fr 40%;gap:12px}
-  .end .t{padding-bottom:56px}
-  .end p{font-size:16px}
-}
-@media (max-width:400px){
-  .kit ul{gap:12px}
-  .kit .btn,.end .btn{padding:11px 18px;font-size:16px}
-}
-</style>
+<title>블루스크린 | 클로드 사용법</title>
+<meta name="description" content="개발자 아니어도 따라 하는 클로드. 직접 돌려 본 것만, 실제 화면으로.">
+<meta property="og:title" content="블루스크린 | 클로드 사용법">
+<meta property="og:description" content="개발자 아니어도 따라 하는 클로드. 직접 돌려 본 것만, 실제 화면으로.">
+<meta property="og:image" content="/assets/img/blue-point.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<nav class="gnav" aria-label="사이트">
-  <div class="in">
-    <a class="logo" href="/"><i></i>블루스크린 AI</a>
-    <div class="links" id="gl">
-      <a href="/#kits">무료 자료</a>
-      <a href="/#how">받는 법</a>
-      <a class="m-cta" href="https://www.instagram.com/bluescreen.ai/" rel="noopener">인스타그램 팔로우</a>
-    </div>
-    <a class="cta" href="https://www.instagram.com/bluescreen.ai/" rel="noopener">팔로우</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="gl" aria-label="메뉴 열기"><span></span></button>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
   </div>
-</nav>
-
-<header class="hero">
-  <h1>AI로 직접 만들고,<br>다 보여 줘요.</h1>
-  <p>만든 프롬프트는 DM으로<br>무료로 보내 드려요.</p>
 </header>
 
-<div class="stage">
-  <div class="screen">
-    <div class="txt">
-      <div class="face" aria-hidden="true"><span class="eyes">:</span>)</div>
-      <h2>에러가 나도<br>괜찮아요.</h2>
-      <p>막힌 곳과 고친 방법까지<br>릴스로 그대로 보여 드려요.</p>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>개발자 아니어도<br><em>따라 하는 클로드</em></h1>
+      <p>직접 돌려 본 것만, 실제 화면으로. 평일 저녁 하나씩 올립니다.</p>
     </div>
-    <span class="pose"><img src="img/wave.webp" alt="손을 흔드는 블루스크린 캐릭터" width="653" height="900"></span>
+    <img class="px" src="/assets/img/blue-point.png" alt="파란 창 모양 캐릭터 블루가 손을 들고 있다" width="120" height="120">
   </div>
 </div>
 
-<section id="kits">
-  <div class="wrap">
-    <h2 class="h2">무료 자료</h2>
-    <article class="kit">
-      <div class="txt">
-        <h3>누끼 키트</h3>
-        <p>HTML 파일 하나, 더블클릭하면<br>내 PC 안에서 배경이 지워져요.</p>
-        <ul>
-          <li><b>1개</b>파일</li>
-          <li><b>2종</b>AI 모델</li>
-          <li><b>0장</b>업로드</li>
-        </ul>
-        <a class="btn" href="https://ig.me/m/bluescreen.ai" rel="noopener">DM으로 받기</a>
-        <p class="note">팔로우하고 <b>누끼</b>라고 보내 주세요.</p>
+<main class="wrap">
+  <section id="자료">
+    <h2>자료 모음</h2>
+    <div class="cards">
+      <a class="card" href="/자료/한도/">
+        <h3>클로드 한도에 걸렸을 때, 덜 걸리게 쓰는 법</h3>
+        <span class="kw">한도</span>
+        <p>7가지 · 12월 17일 기준</p>
+      </a>
+      <div class="card soon">
+        <h3>다음 자료는 영상이 올라가면 여기에</h3>
+        <span class="kw">준비 중</span>
+        <p>1월 1일부터</p>
       </div>
-      <span class="pose"><img src="img/laptop.webp" alt="노트북을 든 블루스크린 캐릭터" width="504" height="560" loading="lazy"></span>
-    </article>
-    <div class="kits">
-      <article class="mini">
-        <span class="tag">무료 · DM 「효과」</span>
-        <h3>효과 7개 키트</h3>
-        <p>편집 프로그램 없이 이름만 말하면 그대로 나오는 효과 7개 — 한 줄 프롬프트 7개.</p>
-        <a class="link" href="https://ig.me/m/bluescreen.ai" rel="noopener">DM으로 받기</a>
-      </article>
-      <article class="mini">
-        <span class="tag">무료 · DM 「편집」</span>
-        <h3>클로드 영상 스타터팩</h3>
-        <p>편집 프로그램 없이 클로드로 릴스 한 편 — 프롬프트 5줄·효과 이름 10개.</p>
-        <a class="link" href="https://ig.me/m/bluescreen.ai" rel="noopener">DM으로 받기</a>
-      </article>
     </div>
-  </div>
-</section>
+    <div class="how">
+      <img class="px" src="/assets/img/blue-mail.png" alt="" width="64" height="64">
+      <p>영상 끝에 나온 <b>키워드</b>를 이 목록에서 찾으세요. 영상에서 말한 내용을 한 장으로 정리해 둡니다.</p>
+    </div>
+  </section>
 
-<section class="how" id="how">
+  <section>
+    <h2>여기서 지키는 것</h2>
+    <ul class="rules">
+      <li><b>직접 돌려 본 것만</b><span>해 보고 된 것만 올립니다. 확인 못 한 숫자는 쓰지 않습니다.</span></li>
+      <li><b>기준 날짜를 적습니다</b><span>클로드는 자주 바뀝니다. 언제 확인한 내용인지 자료마다 남깁니다.</span></li>
+      <li><b>출처를 붙입니다</b><span>공식 도움말을 근거로 쓴 곳은 링크를 함께 둡니다.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <h2 class="h2">받는 법</h2>
-    <ol class="steps">
-      <li><div><span class="n">1</span><h3>팔로우하기</h3><p>인스타그램<br>@bluescreen.ai</p></div><span class="pose"><img src="img/one.webp" alt="" width="272" height="420" loading="lazy"></span></li>
-      <li><div><span class="n">2</span><h3>DM 보내기</h3><p>자료 이름 한 단어<br>예: <code>편집</code> <code>효과</code> <code>누끼</code></p></div><span class="pose"><img src="img/phone.webp" alt="" width="322" height="420" loading="lazy"></span></li>
-      <li><div><span class="n">3</span><h3>링크 받기</h3><p>답장으로<br>자료 링크가 와요.</p></div><span class="pose"><img src="img/thumb.webp" alt="" width="282" height="420" loading="lazy"></span></li>
-    </ol>
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
   </div>
-</section>
-
-<section class="end">
-  <div class="in">
-    <div class="t">
-      <h2>새 자료는<br>인스타그램에서</h2>
-      <p>팔로우하면 나올 때마다<br>제일 먼저 알 수 있어요.</p>
-      <a class="btn" href="https://www.instagram.com/bluescreen.ai/" rel="noopener">@bluescreen.ai 팔로우</a>
-    </div>
-    <span class="pose"><img src="img/v.webp" alt="브이 하는 블루스크린 캐릭터" width="379" height="520" loading="lazy"></span>
-  </div>
-</section>
-
-<footer><div class="wrap"><span>© 2026 블루스크린 AI</span><span>클로드는 Anthropic의 상표이며, 이 페이지는 Anthropic과 관련이 없습니다.</span></div></footer>
-<script>
-(() => { const n = document.querySelector('.gnav'), b = n.querySelector('.menu');
-  b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); });
-  n.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => { n.classList.remove('open'); b.setAttribute('aria-expanded', false); }));
-})();
-</script>
+</footer>
 </body>
 </html>
