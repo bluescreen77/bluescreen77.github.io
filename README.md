@@ -17,5 +17,6 @@
    - `키워드` 는 폴더 이름과 같게, `확인` 은 내용을 확인한 날짜(YYYY-MM-DD).
    - `분류`: 처음 설정 · 막혔을 때 · 업무에 쓰기 · 새 기능
    - `대표`(wave · panic · check)와 `블루`(idle · point · mail · wow)는 썸네일 그림. 릴스 표지가 있으면 둘 대신 `"표지": "/assets/img/…"`.
+3. DM 에 넣을 짧은 주소: `connector/index.html` 을 복사해 `<영어 이름>/index.html` 을 만들고 안의 주소를 바꾼다(한글 주소는 DM 에서 링크가 끊길 수 있음).
 
 `CNAME`, `privacy/`, `k/` 는 지우지 않는다. `nav.css`, `edit/img/`, `img/og/` 는 이 페이지들이 쓴다.
