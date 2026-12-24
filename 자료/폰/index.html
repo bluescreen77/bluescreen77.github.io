@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폰 — 집 컴퓨터 클로드 코드, 폰으로 이어 쓰기 | 블루스크린</title>
+<meta name="description" content="하던 클로드 코드를 폰에서 그대로 이어 쓰는 세 단계">
+<meta property="og:title" content="집 컴퓨터 클로드 코드, 폰으로 이어 쓰기">
+<meta property="og:description" content="하던 클로드 코드를 폰에서 그대로 이어 쓰는 세 단계">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 폰</span>
+    <h1>집 컴퓨터 클로드 코드,<br>폰으로 이어 쓰기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 25일 기준</span></p>
+    <div class="duo" role="img" aria-label="인사하는 대표와 가리키는 블루">
+      <img src="/assets/img/boss-wave.webp" alt="" width="318" height="420">
+      <img class="px" src="/assets/img/blue-point.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/phone/steps.png"><img class="demo" src="/assets/img/phone/steps.gif" alt="컴퓨터의 클로드 코드에 /rc 를 치고, 폰 클로드 앱 Code 탭에서 초록 점 뜬 세션을 누르고, 컴퓨터는 켜 두는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>나가기 전에 이렇게</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>컴퓨터에서 켜기</h3>
+        <p>하던 클로드 코드 대화에 그대로 쳐요.</p>
+        <div class="ask"><p>/rc</p><button type="button" class="copy" aria-label="컴퓨터에서 켜기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>폰에서 열기</h3>
+        <p>클로드 앱 Code 탭에서 초록 점이 뜬 세션을 눌러요. 앱이 없으면 컴퓨터에서 이걸 치고 QR을 찍어요.</p>
+        <div class="ask"><p>/mobile</p><button type="button" class="copy" aria-label="폰에서 열기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>컴퓨터는 깨워 두기</h3>
+        <p>맥은 새 터미널 창에 치고, 창을 열어 두세요. 끌 땐 Ctrl+C.</p>
+        <div class="ask"><p>caffeinate -i</p><button type="button" class="copy" aria-label="컴퓨터는 깨워 두기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>매번 치기 귀찮다면</h3>
+        <p>이걸 치고 Enable Remote Control for all sessions를 켜 두세요.</p>
+        <div class="ask"><p>/config</p><button type="button" class="copy" aria-label="매번 치기 귀찮다면 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">Pro 이상 구독으로 로그인해야 돼요. API 키로는 안 돼요. 회사 계정(Team·Enterprise)은 관리자가 먼저 켜야 해요. 맥 노트북은 덮개를 닫으면 잠들 수 있어요. 윈도우는 전원 설정에서 절전을 꺼 두세요.</p>
+    <p class="tail">출처: <a href="https://code.claude.com/docs/ko/remote-control">Remote Control 공식 문서</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한도 — 클로드 한도에 걸렸을 때 | 블루스크린</title>
-<meta name="description" content="클로드 사용 한도 두 가지, 확인하는 곳, 걸렸을 때 할 일, 덜 걸리게 쓰는 법 네 가지. 12월 17일 기준.">
-<meta property="og:title" content="클로드 한도에 걸렸을 때, 덜 걸리게 쓰는 법">
-<meta property="og:description" content="한도는 두 개. 확인하는 곳, 걸렸을 때 할 일, 아끼는 법 네 가지 (12월 17일 기준)">
+<title>한도 — 클로드 코드 한도 아끼는 명령어 | 블루스크린</title>
+<meta name="description" content="얼마나 썼는지 보고, 덜 쓰게 만드는 클로드 코드 명령어">
+<meta property="og:title" content="클로드 코드 한도 아끼는 명령어">
+<meta property="og:description" content="얼마나 썼는지 보고, 덜 쓰게 만드는 클로드 코드 명령어">
 <meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
 <link rel="icon" href="/assets/img/blue-idle.png">
 <link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
 </head>
 <body>
 <header class="bar">
@@ -23,10 +24,10 @@
 <div class="doc-head">
   <div class="wrap">
     <span class="kw">키워드 · 한도</span>
-    <h1>클로드 한도에 걸렸을 때,<br>덜 걸리게 쓰는 법</h1>
-    <p><span>7가지</span> <span>2026년 12월 17일 기준</span> <span>한도는 Anthropic이 바꿀 수 있어요</span></p>
-    <div class="duo" role="img" aria-label="노트북 앞에서 머리를 감싼 대표와 알려 주려고 손을 든 블루">
-      <img src="/assets/img/boss-panic.webp" alt="" width="342" height="420">
+    <h1>클로드 코드 한도,<br>아끼는 명령어</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 25일 기준</span></p>
+    <div class="duo" role="img" aria-label="놀란 대표와 가리키는 블루">
+      <img src="/assets/img/boss-panic.webp" alt="" width="318" height="420">
       <img class="px" src="/assets/img/blue-point.png" alt="" width="480" height="480">
     </div>
   </div>
@@ -34,58 +35,62 @@
 
 <main class="wrap">
   <section>
-    <h2>한도 알기</h2>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/limit/steps.png"><img class="demo" src="/assets/img/limit/steps.gif" alt="/usage 로 쓴 양을 보고, /model 로 Sonnet 을 고르고, 다른 일은 /clear, 이어 갈 일은 /compact 를 쓰는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>클로드 코드에 칠 명령어</h2>
     <ol class="steps">
-      <li><div>
-        <h3>한도는 두 개예요</h3>
-        <p>5시간마다 다시 열리는 <b>세션 한도</b>, 그리고 매주 정해진 요일·시각에 풀리는 <b>주간 한도</b>. 세션은 첫 메시지를 보낸 때부터 셉니다. 웹·데스크톱 앱·Claude Code 사용량이 같은 한도에서 깎여요.</p>
+      <li class="tip"><div>
+        <h3>얼마나 썼는지 보기</h3>
+        <p>이번 세션과 이번 주에 쓴 비율, 다시 풀리는 시각이 나와요.</p>
+        <div class="ask"><p>/usage</p><button type="button" class="copy" aria-label="얼마나 썼는지 보기 복사">복사</button></div>
       </div></li>
-      <li><div>
-        <h3>얼마나 썼는지 보는 곳</h3>
-        <p>막대 두 개(현재 세션 · 이번 주)와 %로 보여 주고, 언제 초기화되는지도 나와요.</p>
-        <span class="where">설정 › 사용량</span>
+      <li class="tip"><div>
+        <h3>가벼운 일은 Sonnet</h3>
+        <p>목록에서 골라요. Enter는 기본값으로 저장, s는 이번만 바꾸기예요.</p>
+        <div class="ask"><p>/model</p><button type="button" class="copy" aria-label="가벼운 일은 Sonnet 복사">복사</button></div>
       </div></li>
-      <li><div>
-        <h3>걸리면: 기다리거나, 요금제 올리기</h3>
-        <p>초기화될 때까지 기다리거나 요금제를 올리면 새 한도가 바로 적용돼요. <b>사용 크레딧</b>을 켜면 한도 뒤에도 계속 쓰지만 요금이 따로 나가요. 기본은 꺼져 있어요.</p>
-        <span class="where">설정 › 사용량 › 사용 크레딧</span>
+      <li class="tip"><div>
+        <h3>계획만 Opus</h3>
+        <p>계획 모드에서는 Opus, 실행은 Sonnet이 맡아요. 기본값으로 저장돼요.</p>
+        <div class="ask"><p>/model opusplan</p><button type="button" class="copy" aria-label="계획만 Opus 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>다른 일로 넘어갈 때</h3>
+        <p>빈 대화로 새로 시작해요. 지난 대화는 /resume으로 다시 열어요.</p>
+        <div class="ask"><p>/clear</p><button type="button" class="copy" aria-label="다른 일로 넘어갈 때 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>하던 일을 이어 갈 때</h3>
+        <p>긴 대화를 요약으로 줄여요. 남길 내용을 뒤에 적어요.</p>
+        <div class="ask"><p>/compact 정한 것과 남은 일만 남겨 줘</p><button type="button" class="copy" aria-label="하던 일을 이어 갈 때 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>CLAUDE.md 줄이기</h3>
+        <p>대화를 열 때마다 읽는 파일이라 200줄 안쪽이 좋아요.</p>
+        <div class="ask"><p>CLAUDE.md를 200줄 안쪽으로 줄이고 싶어. 고치기 전에 뺄 줄부터 보여 줘.</p><button type="button" class="copy" aria-label="CLAUDE.md 줄이기 복사">복사</button></div>
       </div></li>
     </ol>
-  </section>
-
-  <section>
-    <h2>덜 걸리게 쓰는 법</h2>
-    <ol class="steps" style="counter-reset: n 3">
-      <li class="tip"><div>
-        <h3>긴 대화는 새 대화로</h3>
-        <p>대화가 길어질수록 한 번에 쓰는 양이 늘어요. 한도가 가까우면 새 대화에서 이어 가세요.</p>
-      </div></li>
-      <li class="tip"><div>
-        <h3>비슷한 질문은 한 메시지에</h3>
-        <p>따로따로 여러 번 묻지 말고, 묶어서 한 번에 보내세요.</p>
-      </div></li>
-      <li class="tip"><div>
-        <h3>안 쓰는 기능은 끄기</h3>
-        <p>이번 대화에 필요 없는 연결 앱과 웹 검색은 끄고, 쉬운 일에는 생각 단계를 낮추세요.</p>
-      </div></li>
-      <li class="tip"><div>
-        <h3>자주 쓰는 자료는 프로젝트에</h3>
-        <p>프로젝트에 올린 자료는 다시 쓸 때 덜 깎여요. 한동안 안 쓰면 이 효과가 끝나서 첫 메시지는 다시 전부 계산돼요.</p>
-      </div></li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>출처 (공식 도움말, 12월 17일 확인)</h2>
-    <ul class="src">
-      <li><a href="https://support.claude.com/en/articles/11647753">How do usage and length limits work?</a> — 한도 두 개, 기다리기·올리기, 새 대화, 연결 앱·생각 단계</li>
-      <li><a href="https://support.claude.com/en/articles/9797557">Usage limit best practices</a> — 묶어 보내기, 프로젝트, 사용량이 달라지는 요인</li>
-      <li><a href="https://support.claude.com/en/articles/12429409">Manage usage credits for paid Claude plans</a> — 사용 크레딧</li>
-      <li>화면 이름(설정 › 사용량, 현재 세션 · 이번 주)은 Pro 계정 한국어 화면으로 확인</li>
-    </ul>
+    <p class="tail">한도는 5시간마다 풀리는 것과 매주 풀리는 것, 두 개예요. 채팅 앱과 클로드 코드가 같이 써요. 앱에서는 설정 › 사용량에서 볼 수 있어요.</p>
     <a class="back" href="/">← 자료 모음으로</a>
   </section>
 </main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
 
 <footer>
   <div class="wrap">

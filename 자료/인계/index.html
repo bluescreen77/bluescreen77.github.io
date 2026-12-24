@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인계 — 클로드 코드, 새 대화로 갈아타는 문장 | 블루스크린</title>
+<meta name="description" content="하던 일을 파일로 남기고 새 대화에서 이어 가는 부탁 문장">
+<meta property="og:title" content="클로드 코드, 새 대화로 갈아타는 문장">
+<meta property="og:description" content="하던 일을 파일로 남기고 새 대화에서 이어 가는 부탁 문장">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 인계</span>
+    <h1>또 틀리는 클로드 코드,<br>새 대화로 갈아타기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 25일 기준</span></p>
+    <div class="duo" role="img" aria-label="놀란 대표와 편지를 든 블루">
+      <img src="/assets/img/boss-panic.webp" alt="" width="318" height="420">
+      <img class="px" src="/assets/img/blue-mail.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/handoff/steps.png"><img class="demo" src="/assets/img/handoff/steps.gif" alt="/context 로 찬 정도를 보고, 인계 파일을 부탁하고, /clear 로 새 대화를 열어 파일부터 읽게 하는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>차례로 붙여 넣기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>얼마나 찼는지 보기</h3>
+        <p>같은 걸 두 번 고쳐도 또 틀릴 때도 갈아탈 때예요.</p>
+        <div class="ask"><p>/context</p><button type="button" class="copy" aria-label="얼마나 찼는지 보기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>끝내기 전에, 인계 파일 부탁하기</h3>
+        <p>하던 대화에 붙여 넣고, 만든 파일을 한 번 읽어 봐요.</p>
+        <div class="ask"><p>이 대화를 새 대화에서 이어 가려고 해. handoff.md 파일을 만들어서 목표, 지켜야 할 규칙, 해 본 것, 실패한 것과 이유, 다음 할 일을 짧게 적어 줘.</p><button type="button" class="copy" aria-label="끝내기 전에, 인계 파일 부탁하기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>새 대화 열기</h3>
+        <p>옛 대화는 /resume으로 다시 열 수 있어요.</p>
+        <div class="ask"><p>/clear</p><button type="button" class="copy" aria-label="새 대화 열기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>새 대화 첫마디</h3>
+        <p>말한 세 줄이 맞는지 보고 이어 가요.</p>
+        <div class="ask"><p>handoff.md 부터 읽고, 이해한 내용을 세 줄로 말해 준 다음 「다음 할 일」부터 이어서 해 줘.</p><button type="button" class="copy" aria-label="새 대화 첫마디 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>늘 지킬 규칙은 따로</h3>
+        <p>CLAUDE.md는 새 대화를 열 때마다 읽는 파일이에요.</p>
+        <div class="ask"><p>방금 규칙 중에 앞으로도 늘 지킬 것만 골라서 CLAUDE.md에 추가해 줘. 고치기 전에 넣을 줄부터 보여 줘.</p><button type="button" class="copy" aria-label="늘 지킬 규칙은 따로 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">대화를 그대로 이어 가고 싶으면 /compact 뒤에 남길 내용을 적어도 돼요. 인계 파일은 따로 있는 기능이 아니라 말로 부탁하는 방법이에요.</p>
+    <p class="tail">출처: <a href="https://code.claude.com/docs/ko/commands">명령어 공식 문서</a> · <a href="https://code.claude.com/docs/ko/best-practices">잘 쓰는 법 공식 문서</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
