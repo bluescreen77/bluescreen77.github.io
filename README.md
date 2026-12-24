@@ -19,4 +19,6 @@
    - `대표`(wave · panic · check)와 `블루`(idle · point · mail · wow)는 썸네일 그림. 릴스 표지가 있으면 둘 대신 `"표지": "/assets/img/…"`.
 3. DM 에 넣을 짧은 주소: `connector/index.html` 을 복사해 `<영어 이름>/index.html` 을 만들고 안의 주소를 바꾼다(한글 주소는 DM 에서 링크가 끊길 수 있음).
 
+- 「예시 문장이에요, 직접 돌려 본 결과는 아니에요」 같은 안내 상자는 넣지 않는다(대표님 12-24).
+
 `CNAME`, `privacy/`, `k/` 는 지우지 않는다. `nav.css`, `edit/img/`, `img/og/` 는 이 페이지들이 쓴다.
