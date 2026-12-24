@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확인 — 클로드가 파일을 제대로 읽었는지 확인하는 문장 | 블루스크린</title>
+<meta name="description" content="긴 파일을 올릴 때 붙여 쓰는 문장 두 개와, 클로드가 못 보는 부분. 12월 17일 기준.">
+<meta property="og:title" content="클로드가 파일을 제대로 읽었는지 확인하는 문장 두 개">
+<meta property="og:description" content="복사해서 바로 쓰는 문장과 클로드가 못 보는 부분 (12월 17일 기준)">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 확인</span>
+    <h1>다 읽었다는 클로드,<br>확인하는 문장 두 개</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 17일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인하는 대표와 놀란 블루">
+      <img src="/assets/img/boss-check.webp" alt="" width="342" height="420">
+      <img class="px" src="/assets/img/blue-wow.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>붙여 넣을 문장 두 개</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>파일 문장을 그대로 붙이게 하기</h3>
+        <p>답이 파일 어디에서 나왔는지 바로 찾아볼 수 있어요.</p>
+        <div class="ask"><p>대답마다 파일에서 그대로 옮긴 문장을 붙여 줘. 못 찾으면 그 말은 빼 줘.</p><button type="button" class="copy" aria-label="첫 번째 문장 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>모른다고 해도 된다고 말해 두기</h3>
+        <p>모르는 걸 지어내는 일을 줄여 줘요.</p>
+        <div class="ask"><p>모르면 모른다고 해도 돼.</p><button type="button" class="copy" aria-label="두 번째 문장 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="note">둘 다 Anthropic 공식 가이드가 권하는 방법을 우리말로 쓴 문장이에요. 틀린 답이 줄어들 뿐 없어지지는 않아요. 숫자와 이름은 파일에서 직접 확인하세요.</p>
+  </section>
+
+  <section>
+    <h2>클로드가 못 보는 부분</h2>
+    <ul class="rules">
+      <li><b>PDF 100쪽까지</b><span>글과 그림, 차트를 같이 봐요.</span></li>
+      <li><b>PDF 101~1000쪽</b><span>글만 읽어요. 그림과 차트는 보지 않아요. 필요한 쪽만 100쪽 아래로 나눠 올려 보세요.</span></li>
+      <li><b>워드 파일</b><span>글만 뽑아 읽어요. 안에 든 그림은 보지 않아요.</span></li>
+      <li><b>자료가 많은 프로젝트</b><span>유료 요금제에서는 자료가 많아지면 필요한 부분만 찾아 읽는 방식으로 자동으로 바뀌어요.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>출처 (공식 페이지, 12월 17일 확인)</h2>
+    <ul class="src">
+      <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Reduce hallucinations</a> — 문장 그대로 옮기기, 모른다고 말하게 하기, 직접 확인하기</li>
+      <li><a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Uploading files to Claude</a> — PDF 쪽수와 워드 파일</li>
+      <li><a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">RAG for projects</a> — 자료가 많은 프로젝트</li>
+    </ul>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
