@@ -32,6 +32,11 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* 줄바꿈 — 짧은 글은 줄 길이를 고르게, 긴 글은 끝에 한 단어만 남지 않게 */
+h1, h3, .hero p, .doc-head p, .item p { text-wrap: balance; }
+p, li, .rules span { text-wrap: pretty; }
+.hero p span, .doc-head p span, .rules span { display: block; }
+
 a { color: var(--blue-deep); text-underline-offset: 3px; }
 img.px { image-rendering: pixelated; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }

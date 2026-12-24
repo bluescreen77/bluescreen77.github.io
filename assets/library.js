@@ -50,7 +50,7 @@ function filter() {
   msg.textContent = hits ? '' : `「${input.value.trim()}」 자료는 아직 없어요. 키워드를 다시 확인해 주세요.`;
 }
 
-fetch('/자료/목록.json')
+fetch('/자료/목록.json', { cache: 'no-cache' }) // 새 자료가 바로 보이게 매번 새로 확인
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(list => {
     soon.before(...list.map(card));
