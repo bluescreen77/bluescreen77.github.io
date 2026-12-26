@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>순서 — 클로드 처음이면, 이 5단계 순서로 | 블루스크린</title>
+<meta name="description" content="쉬운 것부터 하나씩, 단계마다 한 줄과 공식 링크">
+<meta property="og:title" content="클로드 처음이면, 이 5단계 순서로">
+<meta property="og:description" content="쉬운 것부터 하나씩, 단계마다 한 줄과 공식 링크">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 순서</span>
+    <h1>클로드 처음이면,<br>이 5단계 순서로</h1>
+    <p><span>순서대로 따라 하기</span> <span>2026년 12월 19일 기준</span></p>
+    <div class="duo" role="img" aria-label="인사하는 대표와 가리키는 블루">
+      <img src="/assets/img/boss-wave.webp" alt="" width="318" height="420">
+      <img class="px" src="/assets/img/blue-point.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/steps/steps.png"><img class="demo" src="/assets/img/steps/steps.gif" alt="프로젝트를 만들고, 지침과 자료를 넣고, 입력창에서 Cowork를 골라 일을 맡기고, 커넥터로 쓰던 앱을 연결하고, 마지막에 클로드 코드를 쓰는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>쉬운 것부터 하나씩</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>프로젝트</h3>
+        <p>일마다 방을 하나씩 만들어요. 무료는 5개까지 돼요.</p>
+        <p><a href="https://support.claude.com/ko/articles/9517075">프로젝트 도움말 →</a></p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>지침과 자료</h3>
+        <p>프로젝트에 지침과 파일을 넣어 두면 클로드가 참고해요.</p>
+        <p><a href="https://support.claude.com/ko/articles/9517075">지침·파일 넣는 법 →</a></p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>코워크</h3>
+        <p>채팅 입력창에서 Cowork를 골라 일을 맡겨요. 유료 요금제만 돼요.</p>
+        <p><a href="https://support.claude.com/ko/articles/13345190">코워크 도움말 →</a></p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>커넥터</h3>
+        <p>목록에서 쓰던 앱을 골라 연결해요. 「항상 묻기」로 둘 수도 있어요.</p>
+        <p><a href="https://support.claude.com/ko/articles/11176164">커넥터 도움말 →</a></p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>클로드 코드</h3>
+        <p>요즘은 자동 모드로 시작해요. Manual 모드로 바꾸면 파일을 고치거나 명령을 실행하기 전에 먼저 물어봐요.</p>
+        <p><a href="https://code.claude.com/docs/ko/permissions">클로드 코드 권한 문서 →</a></p>
+      </div></li>
+    </ol>
+    <p class="tail">공식 순서는 아니고 블루스크린이 추천하는 순서예요. 코워크가 내 컴퓨터 파일을 다루려면 데스크톱 앱이 필요해요. 클로드 코드는 구독이나 콘솔 계정이 있어야 해요.</p>
+    <p class="tail">출처: <a href="https://code.claude.com/docs/ko/overview">클로드 코드 개요</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
