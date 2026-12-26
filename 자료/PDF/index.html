@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF — PDF, 필요한 쪽만 클로드에 주는 법 | 블루스크린</title>
+<meta name="description" content="답이 있는 쪽을 찾는 법과 그대로 붙여 넣는 부탁 문장">
+<meta property="og:title" content="PDF, 필요한 쪽만 클로드에 주는 법">
+<meta property="og:description" content="답이 있는 쪽을 찾는 법과 그대로 붙여 넣는 부탁 문장">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · PDF</span>
+    <h1>PDF 통째로 말고,<br>필요한 쪽만</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 26일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인하는 대표와 가리키는 블루">
+      <img src="/assets/img/boss-check.webp" alt="" width="318" height="420">
+      <img class="px" src="/assets/img/blue-point.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/pdf/steps.png"><img class="demo" src="/assets/img/pdf/steps.gif" alt="PDF에서 낱말로 쪽을 찾고, 그 쪽 글만 복사해 부탁 문장과 함께 클로드에 붙이는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>이 순서대로 하면 돼요</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>답 있는 쪽 빨리 찾기</h3>
+        <p>PDF를 열고 맥은 command+F, 윈도우는 Ctrl+F. 질문에 나오는 낱말로 찾아요.</p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>그대로 쓰는 부탁 문장</h3>
+        <p>그 쪽 글을 복사해 붙이고, 질문 뒤에 이 줄을 더해요.</p>
+        <div class="ask"><p>이 내용만 보고 답해 줘. 없으면 없다고 해 줘.</p><button type="button" class="copy" aria-label="그대로 쓰는 부탁 문장 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>스캔한 PDF일 때</h3>
+        <p>글자가 안 긁히면 인쇄 창에서 그 쪽만 골라 PDF로 저장해, 그 한 쪽을 올려요.</p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>통째로 올려야 할 때</h3>
+        <p>그래프나 그림을 볼 때, 답이 여러 쪽에 흩어져 있을 때예요.</p>
+      </div></li>
+    </ol>
+    <p class="tail">숫자는 20쪽 시험 보고서 하나로, 앱이 아니라 명령줄 클로드에서 잰 값이에요. 두 방법 모두 답은 맞았어요. 한도가 그만큼 준다는 뜻은 아니에요.</p>
+    <p class="tail">출처: <a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">PDF 지원 공식 문서</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
