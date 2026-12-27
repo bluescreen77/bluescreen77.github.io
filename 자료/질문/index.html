@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문 — 「만들어 줘」 밑에 붙이는 한 줄 | 블루스크린</title>
+<meta name="description" content="부탁 밑에 붙이면 클로드가 필요한 것부터 물어봐요">
+<meta property="og:title" content="「만들어 줘」 밑에 붙이는 한 줄">
+<meta property="og:description" content="부탁 밑에 붙이면 클로드가 필요한 것부터 물어봐요">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/blue-idle.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 질문</span>
+    <h1>만들기 전에,<br>먼저 물어봐 줘</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 27일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인하는 대표와 가리키는 블루">
+      <img src="/assets/img/boss-check.webp" alt="" width="318" height="420">
+      <img class="px" src="/assets/img/blue-point.png" alt="" width="480" height="480">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/ask/steps.png"><img class="demo" src="/assets/img/ask/steps.gif" alt="일정표를 만들어 달라는 부탁 밑에 한 줄을 붙이면 클로드가 날짜, 목적, 인원을 먼저 묻고, 답하면 그에 맞춘 일정표를 주는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>일마다 붙여 넣을 문장</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>어디에나 붙이는 한 줄</h3>
+        <p>부탁한 말 바로 밑에 붙여요.</p>
+        <div class="ask"><p>만들기 전에, 필요한 것부터 먼저 물어봐 줘. 한 번에 세 개만.</p><button type="button" class="copy" aria-label="어디에나 붙이는 한 줄 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>일정표 · 계획표</h3>
+        <p>날짜와 인원이 틀어지지 않게요.</p>
+        <div class="ask"><p>일정표 만들어 줘.
+만들기 전에 날짜, 인원, 목적부터 먼저 물어봐 줘. 한 번에 세 개만.</p><button type="button" class="copy" aria-label="일정표 · 계획표 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>보고서 · 발표 자료</h3>
+        <p>발표 자료면 첫 줄만 바꿔 쓰세요.</p>
+        <div class="ask"><p>보고서 만들어 줘.
+쓰기 전에 누가 읽는지, 꼭 넣을 숫자, 분량부터 먼저 물어봐 줘. 한 번에 세 개만.</p><button type="button" class="copy" aria-label="보고서 · 발표 자료 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>메일</h3>
+        <p>받는 사람에 따라 말이 달라지니까요.</p>
+        <div class="ask"><p>메일 써 줘.
+쓰기 전에 받는 사람, 부탁할 일, 언제까지인지부터 먼저 물어봐 줘. 한 번에 세 개만.</p><button type="button" class="copy" aria-label="메일 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>공지</h3>
+        <p>무엇이 언제부터 바뀌는지 빠지지 않게요.</p>
+        <div class="ask"><p>공지 써 줘.
+쓰기 전에 누구에게, 무엇이, 언제부터 바뀌는지 먼저 물어봐 줘. 한 번에 세 개만.</p><button type="button" class="copy" aria-label="공지 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">아직 안 정한 것은 「미정」이라고 답해도 돼요. 이름이나 전화번호 같은 개인 정보는 빼고 답하세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
