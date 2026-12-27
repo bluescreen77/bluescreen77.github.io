@@ -27,7 +27,7 @@ function card(it) {
     thumb.append(img(it.표지, 'cover'));
   } else {
     const duo = el('div', 'duo');
-    duo.append(img(`/assets/img/boss-${it.대표}.webp`), img(`/assets/img/blue-${it.블루}.png`, 'px'));
+    duo.append(img(`/assets/img/me-${it.대표}.webp`));
     thumb.append(el('b', '', it.키워드), duo);
   }
   const [, m, d] = it.확인.split('-').map(Number);
