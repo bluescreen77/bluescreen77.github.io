@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정보 — 클로드한테 먼저 주는 가게 정보 한 장 | 블루스크린</title>
+<meta name="description" content="빈칸만 채워 붙여 넣는 한 장">
+<meta property="og:title" content="클로드한테 먼저 주는 가게 정보 한 장">
+<meta property="og:description" content="빈칸만 채워 붙여 넣는 한 장">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 정보</span>
+    <h1>가게 정보<br>한 장 먼저</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/intro/steps.png"><img class="demo" src="/assets/img/intro/steps.gif" alt="가게 정보 빈칸을 채우고, 부탁 위에 붙이고, 답을 확인하는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>빈칸 채워 붙여 넣기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>가게 정보 한 장</h3>
+        <p>점선 자리를 우리 가게 것으로 바꾸세요.</p>
+        <div class="ask"><p>[우리 가게 정보]
+가게: ______
+파는 것: ______
+여는 시간: ______
+쉬는 날: ______
+손님: ______
+다른 점: ______
+말투: 짧고 다정하게
+쓰지 말 것: 최고, 1등, 이모지
+여기 없는 사실은 지어내지 말고 나한테 물어봐 줘.</p><button type="button" class="copy" aria-label="가게 정보 한 장 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>댓글 답 부탁</h3>
+        <p>위 한 장 바로 밑에 붙이세요.</p>
+        <div class="ask"><p>댓글에 &quot;주말에도 하나요?&quot; 라고 달렸어. 답글 한 줄 써 줘.</p><button type="button" class="copy" aria-label="댓글 답 부탁 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>소개글 부탁</h3>
+        <p>이것도 한 장 밑에 붙이면 돼요.</p>
+        <div class="ask"><p>우리 가게 인스타 소개글 써 줘. 두 줄로.</p><button type="button" class="copy" aria-label="소개글 부탁 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">시험용으로 정한 빵집으로 세 번씩 해 봤어요. 시험에 쓴 한 장에는 마지막 줄(지어내지 말고 물어봐 줘)이 없었고, 자료에 새로 넣었어요. 대화를 새로 열면 다시 붙여야 하니, 자주 쓰면 클로드 프로젝트의 지침 칸에 넣어 두세요. 답글은 올리기 전에 한 번 읽어 보세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>

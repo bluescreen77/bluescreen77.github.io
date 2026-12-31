@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점검 — 사이트 올리기 전 점검 문장 | 블루스크린</title>
+<meta name="description" content="붙여 넣는 문장 두 개와 직접 눌러 볼 것">
+<meta property="og:title" content="사이트 올리기 전 점검 문장">
+<meta property="og:description" content="붙여 넣는 문장 두 개와 직접 눌러 볼 것">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 점검</span>
+    <h1>올리기 전에<br>이것만 점검</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인 표시를 든 캐릭터">
+      <img src="/assets/img/me-check.webp" alt="" width="295" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/audit/steps.png"><img class="demo" src="/assets/img/audit/steps.gif" alt="사이트 폴더에서 클로드 코드를 열고, 읽기만 하는 점검을 시키고, 위험한 순서로 고치는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>순서대로 붙여 넣기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>읽기만 하는 점검</h3>
+        <p>사이트 폴더에서 클로드 코드를 열고 붙여 넣으세요.</p>
+        <div class="ask"><p>이 폴더는 내가 만든 가게 사이트야. 올리기 전에 점검해 줘.
+파일은 고치지 말고 읽기만 해.
+로그인 없이 열리는 화면, 손님이 바꿀 수 있는 가격, 밖에 보이는 키를 먼저 찾아 줘.
+위험한 순서로, 어디가 문제이고 어떻게 고치는지 쉬운 말로 표로 알려 줘.</p><button type="button" class="copy" aria-label="읽기만 하는 점검 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>위험한 것부터 고치기</h3>
+        <p>표를 읽어 본 다음에 붙여 넣으세요.</p>
+        <div class="ask"><p>표에 적은 문제를 위험한 것부터 고쳐 줘.
+관리자 화면과 주문 목록은 비밀번호가 있어야 열리게, 비밀번호는 환경변수 ADMIN_PASSWORD 로 받아 줘.
+가격은 서버에 있는 값으로만 계산하고, 화면에 있는 키는 빼 줘. 새로 설치하는 것은 없이 해 줘.</p><button type="button" class="copy" aria-label="위험한 것부터 고치기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>고친 뒤 직접 확인</h3>
+        <p>내 사이트 주소 뒤에 /admin 을 쳐서 비밀번호를 묻는지 보세요.</p>
+      </div></li>
+    </ol>
+    <p class="tail">일부러 허술하게 만든 연습용 가게 하나로 시험했어요. 클로드가 못 찾는 문제도 있을 수 있어서, 결제를 받거나 손님 정보를 모으는 사이트라면 올리기 전에 전문가에게도 보여 주세요. 진짜 키가 화면 코드에 있었다면 지우는 것으로 끝내지 말고 새로 발급받으세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
