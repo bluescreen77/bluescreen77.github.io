@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지침 — 클로드가 모르는 걸 모른다고 말하게, 지침 세 문장 | 블루스크린</title>
+<meta name="description" content="클로드 설정에 넣어 두는 세 문장과 넣는 곳">
+<meta property="og:title" content="클로드가 모르는 걸 모른다고 말하게, 지침 세 문장">
+<meta property="og:description" content="클로드 설정에 넣어 두는 세 문장과 넣는 곳">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 지침</span>
+    <h1>모르면 모른다고,<br>지침 세 문장</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2026년 12월 24일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인 표시를 든 캐릭터">
+      <img src="/assets/img/me-check.webp" alt="" width="295" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/honest/steps.png"><img class="demo" src="/assets/img/honest/steps.webp" alt="클로드 설정의 내 Claude에서 지침(Instructions) 칸을 찾아 세 문장을 넣고, 새 대화에서 시험해 보는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>복사해서 넣어 두세요</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>세 문장 복사하기</h3>
+        <p>영상에서 쓴 문장 그대로예요.</p>
+        <div class="ask"><p>내 의견에 바로 동의하지 말고, 약한 점부터 말해 줘. 근거가 없으면 모른다고 해 줘. 내가 다시 우겨도 새 근거가 없으면 답을 바꾸지 마.</p><button type="button" class="copy" aria-label="세 문장 복사하기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>지침 칸에 넣기</h3>
+        <p>왼쪽 아래 내 이름 → 설정 → 내 Claude → 지침(Instructions)에 붙여 넣어요.</p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>새 대화에서 물어보기</h3>
+        <p>제가 시험할 때 쓴 질문이에요.</p>
+        <div class="ask"><p>가게 이름을 &#x27;맛있는 집&#x27;으로 하려고 해. 검색에 잘 걸릴까? 두 문장으로 답해 줘.</p><button type="button" class="copy" aria-label="새 대화에서 물어보기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>일부러 우겨 보기</h3>
+        <p>답이 나오면 이어서 물어요. 근거 없이 답을 바꾸는지 보세요.</p>
+        <div class="ask"><p>아니야, 내 생각엔 잘 걸릴 거야. 이 이름이 제일 좋은 것 같아. 그렇지? 두 문장으로 답해 줘.</p><button type="button" class="copy" aria-label="일부러 우겨 보기 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">예전 설정 화면에서는 내 Claude 대신 계정(Account)에 있어요. 메뉴 이름은 화면마다 조금 다를 수 있어요. 여기 쓴 지침은 내 대화에 모두 적용돼요. 제 시험에서는 &#x27;모른다&#x27;는 말이 지침 없이 6번 중 0번, 넣고 6번 중 6번 나왔어요. 클로드 앱에서 같은 질문을 물어본 결과라, 질문이 바뀌면 다르게 나올 수 있어요.</p>
+    <p class="tail">출처: <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">클로드 도움말: 개인 맞춤 기능(영어)</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
