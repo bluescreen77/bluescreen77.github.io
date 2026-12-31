@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말버릇 — 내 말버릇 찾는 부탁 문장 | 블루스크린</title>
+<meta name="description" content="내 글 열 개로 시작하기">
+<meta property="og:title" content="내 말버릇 찾는 부탁 문장">
+<meta property="og:description" content="내 글 열 개로 시작하기">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 말버릇</span>
+    <h1>내 말버릇<br>찾아 붙이기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/voice/steps.png"><img class="demo" src="/assets/img/voice/steps.gif" alt="내 글 열 개로 말버릇을 찾고, 그 말버릇을 붙여 다시 부탁하는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>내 글 열 개 붙이기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>말버릇 찾기</h3>
+        <p>내가 쓴 글 열 개를 밑에 붙이세요.</p>
+        <div class="ask"><p>아래는 내가 쓴 글 10개야. 내 말버릇 3가지를 찾아서, 실제 문장을 하나씩 붙여 짧게 알려 줘.
+
+1. 
+2. 
+3. </p><button type="button" class="copy" aria-label="말버릇 찾기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>말버릇으로 쓰기</h3>
+        <p>점선 자리를 채워서 보내세요.</p>
+        <div class="ask"><p>[내 말버릇]
+(받은 말버릇 세 가지 붙이기)
+
+[있었던 일]
+______
+
+이 말버릇으로 인스타 글 세 문장 써 줘. 있었던 일에 없는 건 넣지 마.</p><button type="button" class="copy" aria-label="말버릇으로 쓰기 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">시험용으로 적은 글 열 개로 세 번씩 해 봤어요. 넣지 말라고 해도 없던 이야기를 보탤 때가 있으니, 올리기 전에 꼭 읽어 보세요. 붙이는 글에 다른 사람 이름이나 연락처가 있으면 빼고 넣으세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>

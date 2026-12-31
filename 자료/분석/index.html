@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분석 — 분석 부탁에 붙이는 틀 이름 여섯 개 | 블루스크린</title>
+<meta name="description" content="모양이 바로 바뀌는 이름 여섯 개">
+<meta property="og:title" content="분석 부탁에 붙이는 틀 이름 여섯 개">
+<meta property="og:description" content="모양이 바로 바뀌는 이름 여섯 개">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 분석</span>
+    <h1>분석 부탁에<br>틀 이름 붙이기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="확인 표시를 든 캐릭터">
+      <img src="/assets/img/me-check.webp" alt="" width="295" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/frames/steps.png"><img class="demo" src="/assets/img/frames/steps.gif" alt="메모를 적고, 틀 이름 하나를 골라 붙이고, 숫자를 확인하는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>이름 하나만 붙이기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>이름 여섯 개</h3>
+        <p>보고 싶은 것에 맞춰 하나만 고르세요.</p>
+        <div class="ask"><p>SWOT: 강점, 약점, 기회, 위협 네 칸
+고객 여정 지도: 손님이 거치는 단계와 마음
+로직 트리: 목표를 가지로 나누기
+피시본: 문제의 원인 찾기
+린 캔버스: 사업 한 장 정리
+PEST: 정치, 경제, 사회, 기술 바깥 사정</p><button type="button" class="copy" aria-label="이름 여섯 개 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>부탁 문장</h3>
+        <p>메모 밑에 붙이고 이름만 바꾸세요.</p>
+        <div class="ask"><p>[메모]
+______
+
+SWOT 틀로 분석해 줘. 메모에 없는 숫자나 사실은 따로 표시해 줘.
+마지막에 가장 먼저 할 일 하나만 골라 줘.</p><button type="button" class="copy" aria-label="부탁 문장 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">시험용으로 정한 반찬가게 메모로 한 번씩 해 봤어요. 부탁 문장의 뒤쪽 두 줄은 자료에 새로 넣은 거예요. PEST처럼 바깥 사정을 보는 틀은 메모에 없는 숫자나 법 이야기가 나올 수 있으니 꼭 확인하고 쓰세요. 회사 자료는 회사 규칙을 먼저 보고 넣으세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>

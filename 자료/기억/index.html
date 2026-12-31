@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기억 — 어제 하던 일 이어 가는 부탁 문장 | 블루스크린</title>
+<meta name="description" content="대화를 닫기 전에 한 줄">
+<meta property="og:title" content="어제 하던 일 이어 가는 부탁 문장">
+<meta property="og:description" content="대화를 닫기 전에 한 줄">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 기억</span>
+    <h1>어제 하던 일<br>바로 잇기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/memory/steps.png"><img class="demo" src="/assets/img/memory/steps.gif" alt="대화를 닫기 전에 세 칸으로 정리하고, 새 대화에 붙여서 이어 가는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>닫기 전에 세 칸</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>닫기 전에</h3>
+        <p>오늘 대화 맨 끝에 보내세요.</p>
+        <div class="ask"><p>오늘 한 이야기를 정한 것, 남은 것, 다음 할 일 세 칸으로 짧게 정리해 줘. 새 대화에 붙여 넣을 거야. 아직 확인 안 된 건 미확인이라고 적어 줘.</p><button type="button" class="copy" aria-label="닫기 전에 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>다음 날 새 대화에</h3>
+        <p>받은 정리를 밑에 붙이세요.</p>
+        <div class="ask"><p>어제 하던 일이야. 아래 정리를 읽고, 다음에 할 일부터 이어서 하자.
+
+[여기에 정리 붙이기]</p><button type="button" class="copy" aria-label="다음 날 새 대화에 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">기억 기능을 끈 채로 세 번씩 해 봤어요. 클로드 앱의 기억 기능은 설정에서 켜고 끌 수 있어요. 정리에 전화번호나 비밀번호가 들어갔는지는 붙이기 전에 한 번 보세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이름 — 화면 부품 이름표 열 개 | 블루스크린</title>
+<meta name="description" content="그 네모 말고 이름으로 부탁하기">
+<meta property="og:title" content="화면 부품 이름표 열 개">
+<meta property="og:description" content="그 네모 말고 이름으로 부탁하기">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 이름</span>
+    <h1>화면 부품<br>이름표 열 개</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/names/steps.png"><img class="demo" src="/assets/img/names/steps.gif" alt="화면 부품을 이름으로 부르고, 넣을 자리와 함께 부탁하는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>이름으로 부탁하기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>메뉴와 고르기</h3>
+        <p>이름을 몰랐던 것부터 눈에 익히세요.</p>
+        <div class="ask"><p>햄버거 메뉴: 줄 세 개, 누르면 메뉴
+케밥 메뉴: 점 세 개, 누르면 더 보기
+체크박스: 여러 개 고르기
+라디오 버튼: 하나만 고르기
+드롭다운: 목록을 펼쳐 하나 고르기</p><button type="button" class="copy" aria-label="메뉴와 고르기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>바꾸기와 알리기</h3>
+        <p>나머지 다섯 개예요.</p>
+        <div class="ask"><p>스테퍼: 더하기 빼기로 숫자 바꾸기
+슬라이더: 밀어서 바꾸기
+토스트: 잠깐 떴다 사라지는 알림
+모달: 닫거나 골라야 사라지는 창
+아코디언: 누르면 그 자리에서 펼쳐짐</p><button type="button" class="copy" aria-label="바꾸기와 알리기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>부탁 문장</h3>
+        <p>부품과 자리만 바꿔 쓰세요.</p>
+        <div class="ask"><p>오른쪽 위에 케밥 메뉴를 넣어 줘. 누르면 수정, 복제, 삭제가 나오게 해 줘.</p><button type="button" class="copy" aria-label="부탁 문장 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>한꺼번에 보기</h3>
+        <p>열 개를 눈으로 보고 싶을 때 써요.</p>
+        <div class="ask"><p>햄버거 메뉴, 케밥 메뉴, 체크박스, 라디오 버튼, 스테퍼, 슬라이더, 토스트, 모달, 아코디언, 드롭다운을 하나씩 보여 주는 견본 페이지를 만들어 줘. 부품마다 이름을 붙여 줘.</p><button type="button" class="copy" aria-label="한꺼번에 보기 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">이름 열 개로 견본을 한 번 만들어 보고 모양을 확인했어요. 모양만 나오고 눌러도 안 움직이는 부품이 있으면, 눌렀을 때 어떻게 되는지 한 줄 더 적어 주세요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
