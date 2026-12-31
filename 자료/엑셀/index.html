@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 — 엑셀 안에서 클로드 쓰는 법 | 블루스크린</title>
+<meta name="description" content="받는 곳과 부탁 문장 세 개">
+<meta property="og:title" content="엑셀 안에서 클로드 쓰는 법">
+<meta property="og:description" content="받는 곳과 부탁 문장 세 개">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 엑셀</span>
+    <h1>엑셀 안에서<br>클로드 부르기</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/excel/steps.png"><img class="demo" src="/assets/img/excel/steps.gif" alt="마이크로소프트 마켓플레이스에서 받고, 엑셀에서 추가 기능을 켜고, 클로드 계정으로 로그인한 뒤 엑셀 안에서 물어보는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>받아서 켜고 물어보기</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>받기</h3>
+        <p>「Claude for Microsoft 365」를 받아요. 클로드 유료 요금이면 돼요.</p>
+        <p><a href="https://marketplace.microsoft.com/en-us/product/office/WA200010725?tab=Overview">마켓플레이스 열기 →</a></p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>켜고 로그인</h3>
+        <p>윈도우는 홈 &gt; 추가 기능, 맥은 도구 &gt; 추가 기능에서 켜요.</p>
+      </div></li>
+      <li class="tip"><div>
+        <h3>숫자가 나온 까닭 묻기</h3>
+        <p>궁금한 칸을 누르고 물어보세요.</p>
+        <div class="ask"><p>지금 고른 칸의 숫자가 왜 이렇게 나왔는지, 어느 칸에서 온 건지 쉽게 설명해 줘. 표는 고치지 마.</p><button type="button" class="copy" aria-label="숫자가 나온 까닭 묻기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>오류 난 칸 찾기</h3>
+        <p>먼저 까닭만 듣고, 그다음에 고쳐요.</p>
+        <div class="ask"><p>이 시트에서 오류 난 칸을 모두 찾아서 까닭을 알려 줘. 어떻게 고칠지 먼저 보여 주고, 내가 좋다고 하면 고쳐 줘.</p><button type="button" class="copy" aria-label="오류 난 칸 찾기 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>합계 맞는지 보기</h3>
+        <p>보고서 내기 전에 한 번 돌려 보세요.</p>
+        <div class="ask"><p>이 표의 합계가 맞는지 하나씩 다시 더해 보고, 다른 칸이 있으면 칸 이름과 맞는 값을 알려 줘. 아직 고치지는 마.</p><button type="button" class="copy" aria-label="합계 맞는지 보기 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">웹 엑셀, 윈도우의 Microsoft 365 구독 엑셀, 맥 엑셀 16.46 이상에서 돼요. 2016·2019 구매판과 아이패드·안드로이드에서는 안 돼요. 회사 계정은 관리자가 막아 두었을 수 있어요. 중요한 파일은 복사본으로 먼저 해 보고, 모르는 사람이 보낸 파일에는 쓰지 마세요.</p>
+    <p class="tail">출처: <a href="https://claude.com/docs/office-agents/excel">클로드 공식 설명서 — 엑셀</a> · <a href="https://claude.com/pricing">클로드 요금</a></p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
