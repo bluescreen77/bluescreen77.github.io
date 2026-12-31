@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목표 — 2027 목표판 그리는 문장 | 블루스크린</title>
+<meta name="description" content="새해 목표를 콜라주 한 장으로">
+<meta property="og:title" content="2027 목표판 그리는 문장">
+<meta property="og:description" content="새해 목표를 콜라주 한 장으로">
+<meta property="og:image" content="https://bluescreen.page/assets/img/og.png">
+<link rel="icon" href="/assets/img/me-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=1224">
+<style>.demo{display:block;width:100%;max-width:560px;height:auto;border:1px solid var(--line);border-radius:14px}.tail{margin-top:14px;font-size:15px}</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a href="/">블루스크린</a>
+    <a class="ig" href="https://www.instagram.com/bluescreen.ai/">@bluescreen.ai</a>
+  </div>
+</header>
+
+<div class="doc-head">
+  <div class="wrap">
+    <span class="kw">키워드 · 목표</span>
+    <h1>목표를 적으면<br>한 장으로</h1>
+    <p><span>복사해서 바로 쓰기</span> <span>2027년 1월 1일 기준</span></p>
+    <div class="duo" role="img" aria-label="손을 흔드는 캐릭터">
+      <img src="/assets/img/me-wave.webp" alt="" width="299" height="420">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>한눈에 보기</h2>
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/vision/steps.png"><img class="demo" src="/assets/img/vision/steps.webp" alt="목표를 적고, 콜라주처럼 그려 달라는 한마디를 붙이는 순서" width="720" height="496"></picture>
+  </section>
+
+  <section>
+    <h2>골라서 붙여 넣을 문장</h2>
+    <ol class="steps">
+      <li class="tip"><div>
+        <h3>콜라주 목표판</h3>
+        <p>영상 마지막에 나온 판이에요. [ ] 안을 내 목표로 바꾸세요.</p>
+        <div class="ask"><p>내 2027년 목표는 [여섯 개]야. [아침 30분 걷기, 책 12권 읽기, 비상금 300만 원 모으기, 제주도 여행, 영어로 회의하기, 주말엔 일 안 하기]. 이걸로 2027년 목표판을 한 장으로 그려 줘. 잡지를 오려 붙인 콜라주처럼, 목표마다 그림을 크게 넣고 글자는 짧게. HTML 파일 하나로, 바깥 파일 없이, 코드만 답해 줘.</p><button type="button" class="copy" aria-label="콜라주 목표판 복사">복사</button></div>
+      </div></li>
+      <li class="tip"><div>
+        <h3>칸을 칠하는 표</h3>
+        <p>영상에서 처음 나온 판이에요. 하나씩 칠하고 싶을 때.</p>
+        <div class="ask"><p>내 2027년 목표는 [여섯 개]야. [아침 30분 걷기, 책 12권 읽기, 비상금 300만 원 모으기, 제주도 여행, 영어로 회의하기, 주말엔 일 안 하기]. 이걸로 2027년 목표판을 한 장으로 그려 줘. HTML 파일 하나로, 바깥 파일 없이, 코드만 답해 줘.</p><button type="button" class="copy" aria-label="칸을 칠하는 표 복사">복사</button></div>
+      </div></li>
+    </ol>
+    <p class="tail">받은 코드는 이름 끝을 .html 로 저장해서 열면 보여요. 모양은 할 때마다 조금씩 달라요.</p>
+    <a class="back" href="/">← 자료 모음으로</a>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const p = b.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(p.textContent);
+    b.textContent = '복사됨';
+  } catch { // 앱 안 브라우저가 복사를 막으면 글을 골라 준다
+    getSelection().selectAllChildren(p);
+    b.textContent = '길게 눌러 복사';
+  }
+  setTimeout(() => { b.textContent = '복사'; }, 2000);
+}));
+</script>
+
+<footer>
+  <div class="wrap">
+    <p>블루스크린 · Anthropic 과 관계없는 개인 계정입니다.</p>
+    <p>글꼴 Pretendard (SIL OFL 1.1)</p>
+  </div>
+</footer>
+</body>
+</html>
