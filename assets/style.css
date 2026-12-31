@@ -163,7 +163,7 @@ a.item:hover, a.item:focus-visible { border-color: var(--blue); }
 }
 .go:hover, .go:focus-visible { background: var(--night); }
 .ask { margin-top: 10px; padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
-.ask p { margin: 0; color: var(--ink); }
+.ask p { margin: 0; color: var(--ink); white-space: pre-wrap; }
 .copy {
   display: block; margin: 8px 0 0 auto; min-height: 40px; padding: 0 16px;
   font: inherit; font-size: 14px; font-weight: 700; color: var(--blue-deep);
